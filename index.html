@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* HEADER & NAV */
+        header {
+            padding: 15px 40px;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo img {
+            height: 80px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0 50px;
+            padding: 50px 35px;
+            gap: 20px;
+            background-color: #006837;
+            border-radius: 10px;
+            font-size: 18px;
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #cce5cc;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+                border-radius: 10px;
+            }
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #111;
+            color: white;
+            padding: 40px 80px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .footer-container > div {
+            flex: 1;
+            margin: 10px;
+            min-width: 200px;
+        }
+
+        .footer-container h2, .footer-container h3 {
+            margin-bottom: 15px;
+        }
+
+        .footer-container p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .footer-links ul,
+        .footer-account ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links ul li,
+        .footer-account ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a,
+        .footer-account ul li a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .footer-links ul li a:hover,
+        .footer-account ul li a:hover {
+            color: #3c8ab9;
+        }
+
+        .footer-install img {
+            width: 150px;
+            margin-top: 10px;
+        }
+
+        .app-images img {
+            width: 100%;
+            max-width: 180px;
+        }
+
+        .footer-social .social-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-social .social-icons a {
+            color: white;
+            font-size: 20px;
+            transition: 0.3s;
+        }
+
+        .footer-social .social-icons a:hover {
+            color: #3c8ab9;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #444;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .footer-container > div {
+                margin: 15px 0;
+            }
+        }
+
+        /* HOMELABEL SECTION */
+        .homelabel-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            padding: 50px;
+            background-color: #b4d8c7;
+        }
+
+        .homelabel-content {
+            font-family: 'Poppins', sans-serif;
+            max-width: 500px;
+            text-align: left;
+        }
+
+        .homelabel-subtitle {
+            font-size: 14px;
+            color: #006837;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .homelabel-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2e2e2e;
+            margin-bottom: 15px;
+        }
+
+        .homelabel-description {
+            font-size: 16px;
+            color: #444;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .homelabel-button {
+            display: inline-block;
+            background: #000000ff;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .homelabel-button:hover {
+            background: #4d6b5dff;
+        }
+
+        .homelabel-image img, .homelabel-image1 img {
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .homelabel-image img {
+            max-width: 500px;
+            height: auto;
+        }
+
+        .homelabel-image1 img {
+            max-width: 400px;
+            max-height: 400px;
+            width: 100%;
+            height: auto;
+        }
+
+        /* HOME CARDS */
+        .home-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .home-card {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            width: 300px;
+            height: 350px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: black;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 3px;
+        }
+
+        .home-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .home-info {
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .stars i {
+            font-size: 12px;
+            color: black;
+            transition: color 0.3s ease;
+        }
+
+        .stars i:hover {
+            color: gold;
+        }
+
+        .reviews {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .category {
+            color: #d28b5a;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .home-title {
+            font-size: 18px;
+            font-weight: 600;
+            min-height: 50px;
+            margin: 5px 0;
+        }
+
+        @media (max-width: 768px) {
+            .homelabel-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            .homelabel-content {
+                max-width: 100%;
+            }
+            .homelabel-image img {
+                max-width: 100%;
+            }
+            .home-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .home-card {
+                width: 90%;
+                height: auto;
+            }
+            .home-image {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <nav>
+        <div class="logo">
+            <a href="index.html">
+                <img src="logo.png" alt="Logo">
+            </a>
+        </div>
+        <ul>
+            <li><a href="index.html">Kryesore</a></li>
+            <li><a href="services.html">Shërbimet</a></li>
+            <li><a href="prices.html">Çmimet</a></li>
+            <li><a href="about.html">Rreth nesh</a></li>
+            <li><a href="contact.html">Kontakto</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HOMELABEL SECTION -->
+<section class="homelabel-section">
+    <div class="homelabel-content">
+        <p class="homelabel-subtitle">HomeCheck Albania</p>
+        <h2 class="homelabel-title">
+            Kontroll profesional i banesës tuaj, pa pasur nevojë të shkoni personalisht në Shqipëri
+        </h2>
+        <p class="homelabel-description">
+            Për pronarët jashtë shtetit që duan qetësi, siguri dhe një banesë nën kontroll të rregullt.
+        </p>
+        <a href="shopping.html" class="homelabel-button">Shiko paketat</a>
+    </div>
+    <div class="homelabel-image">
+        <img src="home2.jpg" alt="home 2">
+    </div>
+</section>
+
+<!-- HOME CARDS -->
+<div class="home-container">
+    <div class="home-card">
+        <span class="badge">NEW</span>
+        <img src="reporting.jpg" alt="reporting" class="home-image">
+        <div class="home-info">
+            <div class="rating">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <span class="reviews">57 Reviews</span>
+            </div>
+            <p class="category">HomeCheck Albania</p>
+            <h2 class="home-title">Raportim i detajuar</h2>
+        </div>
+    </div>
+
+    <div class="home-card">
+        <img src="cleaning.jpg" alt="cleaning" class="home-image">
+        <div class="home-info">
+            <div class="rating">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <span class="reviews">40 Reviews</span>
+            </div>
+            <p class="category">HomeCheck Albania</p>
+            <h2 class="home-title">Shërbime mirëmbajtjeje</h2>
+        </div>
+    </div>
+
+    <div class="home-card">
+        <span class="badge">NEW</span>
+        <img src="airbnb.jpg" alt="airbnb" class="home-image">
+        <div class="home-info">
+            <div class="rating">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <span class="reviews">336 Reviews</span>
+            </div>
+            <p class="category">HomeCheck Albania</p>
+            <h2 class="home-title">Mbështetje për hostët (Airbnb & Qira)</h2>
+        </div>
+    </div>
+</div>
+
+<!-- HOMELABEL SECTION 2 -->
+<section class="homelabel-section">
+    <div class="homelabel-image1">
+        <img src="home3.jpg" alt="home 3">
+    </div>
+    <div class="homelabel-content">
+        <p class="homelabel-subtitle">HomeCheck Albania</p>
+        <h2 class="homelabel-title">
+            Si lindi ideja e HomeCheck Albania?
+        </h2>
+        <p class="homelabel-description">
+            Shumë shqiptarë që jetojnë jashtë vendit kanë banesa në Shqipëri, por nuk kanë mundësi t’i kontrollojnë rregullisht. Zakonisht duhet të gjejnë një person të besueshëm ose të paguajnë tarifa të larta tek agjenci të ndryshme, gjë që shpesh krijon pasiguri dhe mungesë transparence. HomeCheck Albania e zgjidh këtë problem duke ofruar inspektime profesionale, vizita periodike dhe raporte të detajuara me foto dhe video, në mënyrë që pronarët të jenë gjithmonë të sigurt dhe të informuar për gjendjen e pronës së tyre kudo që ndodhen.
+        </p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-left">
+            <h2>HomeCheck Albania</h2>
+            <p>Welcome to HomeCheck Albania - Për pronarët jashtë shtetit që duan qetësi, siguri dhe një apartament nën kontroll të rregullt.</p>
+            <p>📞 +1 23 456 789</p>
+            <p>📧 support@homecheck.com</p>
+            <p>📍 Shkoder</p>
+        </div>
+
+        <div class="footer-links">
+            <h3>HomeCheck</h3>
+            <ul>
+                <li><a href="#">Kryesore</a></li>
+                <li><a href="#">Shërbimet</a></li>
+                <li><a href="#">Rreth nesh</a></li>
+                <li><a href="#">Çmimet</a></li>
+                <li><a href="#">Kontakto</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-account">
+            <h3>My Account</h3>
+            <ul>
+                <li><a href="#">Sign In</a></li>
+                <li><a href="#">Shiko detajet</a></li>
+                <li><a href="#">Help</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-install">
+            <h3>Install App</h3>
+            <p>From App Store or Google Play</p>
+            <div class="app-images">
+                <img src="install.png" alt="Download App">
+            </div>
+            <p>Secured Payment Gateways</p>
+            <img src="secured-payment.png" alt="Payment Methods">
+        </div>
+
+        <div class="footer-social">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="far fa-envelope"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2025 HomeCheck Albania. All Rights Reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>
